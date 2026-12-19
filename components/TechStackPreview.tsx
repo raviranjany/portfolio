@@ -93,7 +93,7 @@ export default function TechStackPreview() {
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.5, delay: index * 0.07 }}
               whileHover={{ y: -5 }}
-              className="group rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 transition-all duration-300 hover:border-blue-500/40 hover:shadow-xl hover:shadow-blue-500/5"
+              className="group hover-card rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 transition-all duration-300 hover:border-blue-500/40 hover:shadow-xl hover:shadow-blue-500/5"
             >
               <div className="flex items-start gap-4">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm font-bold text-[var(--foreground)] transition-transform duration-300 group-hover:scale-110">
@@ -126,7 +126,7 @@ export default function TechStackPreview() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6 }}
-          className="mt-10 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6"
+          className="mt-10 hover-card rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6"
         >
           <div className="mb-5">
             <h3 className="font-semibold text-[var(--foreground)]">

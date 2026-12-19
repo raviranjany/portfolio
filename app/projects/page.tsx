@@ -1,17 +1,8 @@
-// import Link from "next/link";
+import Projects from "@/components/Projects";
+import { pageMeta } from "@/lib/metadata";
 
-// <Link href="/projects">
-//   View All Projects
-// </Link>
-
-import Link from "next/link";
+export const metadata = pageMeta("/projects", "Projects", "Explore Raviranjan Kumar’s full-stack and frontend projects, from hotel bookings to image search.");
 
 export default function ProjectsPage() {
-  return (
-    <div>
-      <Link href="/projects">
-        View All Projects
-      </Link>
-    </div>
-  );
+  return <main><Projects all /></main>;
 }

@@ -8,7 +8,7 @@ import {
   CheckCircle2,
   Code2,
   Database,
-  GitBranch,
+
   Globe,
   Layers3,
   Server,
@@ -58,7 +58,7 @@ export default function SkillsPage() {
   return (
     <main className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-[var(--border)] py-20 sm:py-24 lg:py-28">
+      <section className="relative overflow-hidden border-b border-[var(--border)] pt-28 pb-16 sm:pt-32">
         <div className="pointer-events-none absolute left-1/2 top-0 h-96 w-96 -translate-x-1/2 rounded-full bg-blue-500/10 blur-3xl" />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -116,7 +116,7 @@ export default function SkillsPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.45, delay: index * 0.06 }}
-                  className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5"
+                  className="hover-card rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5"
                 >
                   <div className="mb-4 flex items-center justify-between">
                     <h3 className="font-semibold">{skill.name}</h3>
@@ -126,20 +126,7 @@ export default function SkillsPage() {
                     </span>
                   </div>
 
-                  <div className="mb-3 h-2 overflow-hidden rounded-full bg-[var(--background)]">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${skill.level}%` }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.8, delay: 0.2 }}
-                      className="h-full rounded-full bg-blue-500"
-                    />
-                  </div>
-
-                  <div className="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
-                    <span>{skill.experience}</span>
-                    <span>{skill.level}%</span>
-                  </div>
+                  <p className="text-sm leading-6 text-[var(--text-muted)]">{skill.technologies.join(" / ")}</p>
                 </motion.div>
               ))}
           </div>
@@ -166,6 +153,7 @@ export default function SkillsPage() {
               <button
                 key={filter}
                 type="button"
+                aria-pressed={activeFilter === filter}
                 onClick={() => setActiveFilter(filter)}
                 className={`rounded-full border px-4 py-2 text-sm font-medium transition-all ${
                   activeFilter === filter
@@ -193,7 +181,7 @@ export default function SkillsPage() {
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.35 }}
-                  className="group rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/40 hover:shadow-xl hover:shadow-blue-500/5"
+                  className="group hover-card rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/40 hover:shadow-xl hover:shadow-blue-500/5"
                 >
                   <div className="flex items-start gap-4">
                     <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--background)]">
@@ -220,24 +208,6 @@ export default function SkillsPage() {
                       <p className="mt-4 text-sm leading-7 text-[var(--muted-foreground)]">
                         {skill.description}
                       </p>
-
-                      {/* Progress */}
-                      <div className="mt-5">
-                        <div className="mb-2 flex justify-between text-xs text-[var(--muted-foreground)]">
-                          <span>Proficiency</span>
-                          <span>{skill.level}%</span>
-                        </div>
-
-                        <div className="h-1.5 overflow-hidden rounded-full bg-[var(--background)]">
-                          <motion.div
-                            initial={{ width: 0 }}
-                            whileInView={{ width: `${skill.level}%` }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.8 }}
-                            className="h-full rounded-full bg-blue-500"
-                          />
-                        </div>
-                      </div>
 
                       {/* Technologies */}
                       <div className="mt-5 flex flex-wrap gap-2">
@@ -282,7 +252,7 @@ export default function SkillsPage() {
               return (
                 <div
                   key={category}
-                  className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5"
+                  className="hover-card rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5"
                 >
                   <Icon size={22} className="text-blue-500" />
 
@@ -312,7 +282,7 @@ export default function SkillsPage() {
           <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-500 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-blue-600"
+              className="btn-primary"
             >
               Let&apos;s Talk
               <ArrowUpRight size={17} />
@@ -320,7 +290,7 @@ export default function SkillsPage() {
 
             <Link
               href="/projects"
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)] px-6 py-3 text-sm font-semibold transition-all hover:border-blue-500/50"
+              className="btn-secondary"
             >
               View Projects
               <ArrowUpRight size={17} />

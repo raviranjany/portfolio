@@ -1,84 +1,64 @@
-
-export type ProjectCategory = "Full Stack" | "Frontend";
+import { profile } from "./profile";
 
 export type Project = {
-  id: number;
+  slug: string;
   title: string;
-  category: ProjectCategory;
-  type: string;
+  category: string;
   description: string;
   technologies: string[];
-  image: string;
-  featured: boolean;
-  liveUrl?: string;
+  features: [string, string][];
   githubUrl?: string;
-  caseStudyUrl?: string;
-  status?: "Live" | "Completed" | "In Progress";
+  liveUrl?: string;
 };
 
 export const projects: Project[] = [
   {
-    id: 1,
+    slug: "hotel-management",
     title: "Hotel Management System",
-    category: "Full Stack",
-    type: "Web Application",
-    description:
-      "A full-stack hotel management platform designed to manage bookings, rooms, customers, payments and administrative operations through a modern web interface.",
-    technologies: [
-      "React.js",
-      "Node.js",
-      "Express.js",
-      "MongoDB",
-      "Razorpay",
+    category: "Full stack",
+    description: "A workspace for hotel staff to manage room bookings, guest records and payments in one place.",
+    technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "Razorpay"],
+    features: [
+      ["Room bookings", "Staff can review rooms and manage bookings from the same application."],
+      ["Guest records", "Customer details give staff a way to look up the guest associated with a reservation."],
+      ["Payments", "The booking workflow includes payment handling with Razorpay."],
     ],
-    image: "/projects/hotel-management.webp",
-    featured: true,
-    liveUrl: "#",
-    githubUrl: "#",
-    caseStudyUrl: "/projects/hotel-management",
-    status: "Live",
   },
-
   {
-    id: 2,
+    slug: "real-estate",
     title: "Real Estate Platform",
-    category: "Full Stack",
-    type: "Real Estate Platform",
-    description:
-      "A responsive real estate platform for discovering properties with property listings, filtering, property details, agent information and wishlist functionality.",
-    technologies: [
-      "React.js",
-      "Node.js",
-      "Express.js",
-      "MongoDB",
-      "Tailwind CSS",
+    category: "Full stack",
+    description: "A property search tool that helps buyers narrow down listings, save a shortlist and find the right agent.",
+    technologies: ["React.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
+    features: [
+      ["Search", "Filters narrow a large set of property listings to homes that match a buyer’s needs."],
+      ["Property details", "Each listing brings property information and agent details together."],
+      ["Wishlist", "Buyers can save promising properties and return to their shortlist without repeating a search."],
     ],
-    image: "/projects/real-estate.webp",
-    featured: true,
-    liveUrl: "#",
-    githubUrl: "#",
-    caseStudyUrl: "/projects/real-estate",
-    status: "Live",
   },
-
   {
-    id: 3,
+    slug: "news-app",
     title: "News Application",
     category: "Frontend",
-    type: "API Based Application",
-    description:
-      "A modern news application that integrates external APIs to display dynamic news content with category browsing, search and responsive layouts.",
-    technologies: [
-      "React.js",
-      "JavaScript",
-      "REST API",
-      "Tailwind CSS",
+    description: "A React news reader that brings articles from an external API into a searchable feed.",
+    technologies: ["React.js", "JavaScript", "REST API"],
+    githubUrl: profile.github + "/News-portal",
+    features: [
+      ["Discovery", "Readers can browse by category or search for a topic."],
+      ["Article feed", "The news board displays API results as individual stories in a responsive layout."],
     ],
-    image: "/projects/news-app.webp",
-    featured: true,
-    liveUrl: "#",
-    githubUrl: "#",
-    caseStudyUrl: "/projects/news-app",
-    status: "Completed",
+  },
+  {
+    slug: "image-search",
+    title: "Image Search",
+    category: "Frontend",
+    description: "A lightweight image finder built with plain JavaScript, HTML and CSS.",
+    technologies: ["JavaScript", "HTML", "CSS", "API integration"],
+    githubUrl: profile.github + "/Image_Search_API",
+    liveUrl: "https://image-web-search.vercel.app/",
+    features: [
+      ["Keyword search", "A single search field lets visitors describe the images they want to find."],
+      ["Results", "Matching images appear together in a gallery that visitors can browse on the same page."],
+    ],
   },
 ];

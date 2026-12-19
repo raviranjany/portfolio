@@ -54,7 +54,7 @@ sm:p-8
 >
 {/* Current Badge */}
 
-```
+
   {experience.current && (
     <div
       className="
@@ -230,9 +230,7 @@ sm:p-8
       <BriefcaseBusiness
         size={16}
         className="
-          text-[var(--primary)]
-        "
-      />
+          text-[var(--primary)]" />
 
       {experience.employmentType}
     </div>

@@ -1,11 +1,10 @@
-
 "use client";
 import { useState } from "react";
 import { motion } from "motion/react";
 
 
 import {
-  Code2,
+
   Database,
   GitBranch,
   Globe,

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Download, ArrowUpRight, } from "lucide-react";
+import { Menu, X, Download } from "lucide-react";
 
 import ThemeToggle from "@/components/ThemeToggle";
 
@@ -55,6 +55,12 @@ export default function Navbar() {
       {/* Navbar */}
       <div className="mx-auto mt-4 w-[calc(100%-24px)] max-w-7xl">
         <nav
+          onKeyDown={(event) => {
+            if (event.key === "Escape" && isMenuOpen) {
+              closeMenu();
+              event.currentTarget.querySelector<HTMLButtonElement>("[aria-expanded]")?.focus();
+            }
+          }}
           className="relative flex h-16 items-center justify-between rounded-2xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--surface)_85%,transparent)] px-4 shadow-lg backdrop-blur-xl transition-colors duration-300 sm:px-6">
 
           {/* Logo */}
@@ -89,6 +95,7 @@ export default function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
+                  aria-current={active ? "page" : undefined}
                   className={`
                     relative
                     rounded-lg
@@ -129,9 +136,9 @@ export default function Navbar() {
           <div className="hidden items-center gap-3 lg:flex">
             <ThemeToggle />
 
-            {/* <a
+            <a
               href="/resume.pdf"
-              download
+              download="Raviranjan-Kumar-Resume.pdf"
               className="
                 inline-flex
                 items-center
@@ -156,14 +163,6 @@ export default function Navbar() {
               Resume
             </a>
 
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-4 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-[var(--primary-hover)] hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[var(--glow-primary)]">
-
-              Let's Talk
-
-              <ArrowUpRight size={16} />
-            </Link> */}
           </div>
 
           {/* Mobile Actions */}
@@ -211,7 +210,7 @@ export default function Navbar() {
               left-0
               right-0
               top-[calc(100%+8px)]
-              overflow-hidden
+              max-h-[calc(100dvh-104px)] overflow-y-auto
               rounded-2xl
               border
               border-[var(--border)]
@@ -238,6 +237,7 @@ export default function Navbar() {
                     <Link
                       key={link.href}
                       href={link.href}
+                  aria-current={active ? "page" : undefined}
                       onClick={closeMenu}
                       className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200
                         ${
@@ -262,10 +262,9 @@ export default function Navbar() {
               {/* Divider */}
               <div className="my-3 h-px bg-[var(--border)]" />
 
-              {/* Mobile Resume *
-             {/* <a
+              <a
                 href="/resume.pdf"
-                download
+                download="Raviranjan-Kumar-Resume.pdf"
                 onClick={closeMenu}
                 className="flex items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--background-secondary)] px-4 py-3 text-sm font-semibold text-[var(--text-primary)] transition-all duration-300 hover:border-[var(--primary)] hover:text-[var(--primary)]">
                 <Download size={16} />
@@ -273,16 +272,7 @@ export default function Navbar() {
                 Download Resume
               </a>
 
-              {/* Mobile Contact *
-              <Link
-                href="/contact"
-                onClick={closeMenu}
-                className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-[var(--primary)] px-4 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-[var(--primary-hover)]"
-              >
-                Let's Talk
 
-                <ArrowUpRight size={16} />
-              </Link> */}
             </div>
           </div>
         </nav>

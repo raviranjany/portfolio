@@ -37,7 +37,6 @@ return ( <section
        "
      /> </div>
 
-```
   <div
     className="
       container-custom

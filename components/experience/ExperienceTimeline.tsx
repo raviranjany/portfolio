@@ -29,7 +29,7 @@ return ( <section
      >
 {/* Vertical Timeline Line */}
 
-```
+
       <motion.div
         initial={{
           scaleY: 0,

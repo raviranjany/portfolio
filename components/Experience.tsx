@@ -866,7 +866,7 @@ return ( <section
  >
 {/* Background Effects */}
 
-```
+
   <div
     className="
       pointer-events-none
